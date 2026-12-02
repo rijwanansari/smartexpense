@@ -63,6 +63,19 @@ public class DependencyBoundaryTests
         Assert.True(result.IsSuccessful, Describe(result));
     }
 
+    [Fact]
+    public void ApiCustomerTypes_Should_Not_DependOn_DomainOrInfrastructure()
+    {
+        var result = Types.InAssembly(typeof(global::SmartExpense.Api.Customers.CustomerResponse).Assembly)
+            .That()
+            .ResideInNamespace("SmartExpense.Api.Customers")
+            .ShouldNot()
+            .HaveDependencyOnAny("SmartExpense.Domain", "SmartExpense.Infrastructure")
+            .GetResult();
+
+        Assert.True(result.IsSuccessful, Describe(result));
+    }
+
     private static string Describe(TestResult result) =>
         result.FailingTypes is null
             ? "Unknown failure"

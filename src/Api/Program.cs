@@ -1,3 +1,4 @@
+using SmartExpense.Api.Customers;
 using SmartExpense.Api.Expenses;
 using SmartExpense.Application;
 using SmartExpense.Infrastructure;
@@ -18,10 +19,16 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+else
+{
+    // Unhandled exceptions (e.g. database failures) return a generic ProblemDetails, never exception details.
+    app.UseExceptionHandler();
+}
 
 app.UseHttpsRedirection();
 
 app.MapExpenseEndpoints();
+app.MapCustomerEndpoints();
 
 app.Run();
 
