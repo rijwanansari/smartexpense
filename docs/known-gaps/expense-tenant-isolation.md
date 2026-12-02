@@ -12,9 +12,9 @@ Open. Deliberately deferred during the first create-expense increment (2026-10-1
 
 ## Current state
 
-`SmartExpense.Domain/Expenses/Expense.cs` has no `TenantId` property, and
-`POST /expenses` (`SmartExpense.Api/Expenses/ExpenseEndpoints.cs`) does not
-resolve or require any tenant context. `SmartExpense.Infrastructure/Expenses/EfExpenseRepository.cs`
+`src/Domain/Expenses/Expense.cs` has no `TenantId` property, and
+`POST /expenses` (`src/Api/Expenses/ExpenseEndpoints.cs`) does not
+resolve or require any tenant context. `src/Infrastructure/Expenses/EfExpenseRepository.cs`
 persists and would later query expenses without any tenant filter.
 
 This was a scoped decision for the first increment: no authentication or
@@ -51,6 +51,6 @@ TenantId from the request body, which rule 6 explicitly forbids).
 ## References
 
 - `AGENTS.md` (rules 6, 7, and the Testing section)
-- `SmartExpense.Domain/Expenses/Expense.cs`
-- `SmartExpense.Api/Expenses/ExpenseEndpoints.cs`
-- `SmartExpense.Infrastructure/Expenses/EfExpenseRepository.cs`
+- `src/Domain/Expenses/Expense.cs`
+- `src/Api/Expenses/ExpenseEndpoints.cs`
+- `src/Infrastructure/Expenses/EfExpenseRepository.cs`

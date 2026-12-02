@@ -2,6 +2,12 @@
 
 ## Architecture
 
+Production projects live under `src/` (`Api`, `Application`, `Domain`, and
+`Infrastructure`). The single xUnit project remains `tests/SmartExpense.Tests.csproj`;
+its existing test sources are grouped under `tests/UnitTests`,
+`tests/IntegrationTests`, and `tests/ArchitectureTests`. Reserved directories are
+documented in their local README files and are not implemented projects or tooling.
+
 - .NET 10
 - Clean Architecture
 - Modular Monolith for Core
@@ -80,4 +86,4 @@ Run these from the repository root:
 
 - Build: `dotnet build SmartExpense.slnx`
 - Tests: `dotnet test SmartExpense.slnx`
-- Run the API: `dotnet run --project SmartExpense.Api`
+- Run the API: `dotnet run --project src/Api/SmartExpense.Api.csproj`

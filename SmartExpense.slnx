@@ -1,7 +1,7 @@
 <Solution>
-  <Project Path="SmartExpense.Api/SmartExpense.Api.csproj" />
-  <Project Path="SmartExpense.Application/SmartExpense.Application.csproj" />
-  <Project Path="SmartExpense.Domain/SmartExpense.Domain.csproj" />
-  <Project Path="SmartExpense.Infrastructure/SmartExpense.Infrastructure.csproj" />
-  <Project Path="SmartExpense.Tests/SmartExpense.Tests.csproj" />
+  <Project Path="src/Api/SmartExpense.Api.csproj" />
+  <Project Path="src/Application/SmartExpense.Application.csproj" />
+  <Project Path="src/Domain/SmartExpense.Domain.csproj" />
+  <Project Path="src/Infrastructure/SmartExpense.Infrastructure.csproj" />
+  <Project Path="tests/SmartExpense.Tests.csproj" />
 </Solution>
